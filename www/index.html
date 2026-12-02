@@ -1,68 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#18331f">
-<title>Butil POS</title>
-<link rel="stylesheet" href="css/style.css">
-<script>
-function logoFail(img){
-  img.onerror = null;
-  img.outerHTML = '<div class="logo-fallback"><span class="lf-name">Butil</span><span class="lf-sub">by Salt &amp; Pepperr</span><span class="lf-tag">Your Premium Coffee Experience</span></div>';
-}
-</script>
-</head>
-<body>
-
-<!-- LOGIN -->
-<div id="login-screen">
-  <div class="login-box">
-    <img class="login-logo" src="img/logo.png" alt="Butil by Salt &amp; Pepperr" onerror="logoFail(this)">
-    <form id="login-form" autocomplete="off">
-      <label for="login-user">Username</label>
-      <input id="login-user" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required>
-      <label for="login-pass">Password</label>
-      <input id="login-pass" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
-      <label class="check"><input type="checkbox" id="show-pass"> Show password</label>
-      <div id="login-error" class="error" hidden></div>
-      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
-    </form>
-  </div>
-  <footer class="login-footer">© 2025 Butil by Salt &amp; Pepperr. All rights reserved.</footer>
-</div>
-
-<!-- APP -->
-<div id="app" hidden>
-  <nav id="sidenav">
-    <div class="nav-brand"><img src="img/logo.png" alt="Butil" onerror="logoFail(this)"></div>
-    <div id="nav-user" class="nav-user"></div>
-    <ul id="nav-list"></ul>
-    <button id="logout-btn" class="nav-logout"><span>⎋</span><span class="nl">Logout</span></button>
-  </nav>
-  <div id="scrim"></div>
-  <div class="main-col">
-    <header class="topbar">
-      <button id="menu-btn" aria-label="Menu">☰</button>
-      <span id="page-title"></span>
-    </header>
-    <main id="content"></main>
-    <footer class="app-footer">© 2025 Butil by Salt &amp; Pepperr. All rights reserved.</footer>
-  </div>
-</div>
-
-<div id="modal-root"></div>
-<div id="toast"></div>
-
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loy POS</title>
+<style>
+:root{--g:#2e9e5b;--bg:#f2f4f6;--c:#fff;--t:#222;--m:#777;--b:#e1e4e8}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t)}
+#app{display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top)}
+header{background:var(--g);color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+main{flex:1;overflow:auto;padding:10px}
+nav{display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:10px 2px;font-size:12px;color:var(--m)}nav button.on{color:var(--g);font-weight:700}
+button.p{background:var(--g);color:#fff;border:0;border-radius:8px;padding:12px 16px;font-size:15px;font-weight:600}
+button.s{background:var(--c);border:1px solid var(--b);border-radius:8px;padding:8px 12px}
+button.d{background:#d33;color:#fff;border:0;border-radius:8px;padding:8px 12px}
+input,select{width:100%;padding:10px;border:1px solid var(--b);border-radius:8px;font-size:15px;background:#fff;margin:4px 0}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.tile{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px;text-align:center;font-size:13px}
+.tile b{display:block;color:var(--g);margin-top:4px}
+.chips{display:flex;gap:6px;overflow:auto;margin-bottom:8px}.chips button{white-space:nowrap}.chips .on{background:var(--g);color:#fff}
+.bar{position:sticky;bottom:0;background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px;margin-top:8px}
+.m{color:var(--m);font-size:13px}.low{color:#d33}
+#modal{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end}#modal.on{display:flex}
+#sheet{background:#fff;width:100%;max-height:90%;overflow:auto;border-radius:14px 14px 0 0;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+@media print{header,nav,main{display:none}#pr{display:block!important}}#pr{display:none;font-family:monospace;white-space:pre}
+</style></head><body>
+<div id="app"><header><span id="ttl">Sales</span><span id="stat" class="m" style="color:#fff9"></span></header>
+<main id="v"></main>
+<nav id="nav"></nav></div>
+<div id="modal"><div id="sheet"></div></div><div id="pr"></div>
 <script src="printer.js"></script>
-<script src="js/core.js"></script>
-<script src="js/barcode.js"></script>
-<script src="js/xlsx.js"></script>
-<script src="js/logo.js"></script>
-<script src="js/print.js"></script>
-<script src="js/icons.js"></script>
-<script src="js/import.js"></script>
-<script src="js/cloud.js"></script>
-<script src="js/app.js"></script>
-</body>
-</html>
+<script>
+const $=s=>document.querySelector(s),K='loypos';
+const D={items:[{id:1,n:'Coffee',p:80,c:'Drinks',s:50,cost:30},{id:2,n:'Sandwich',p:120,c:'Food',s:30,cost:60}],sales:[],
+ cfg:{store:'My Store',addr:'',footer:'Thank you!',tax:0,auto:true,printer:'',printerName:'',no:1}};
+let S=Object.assign({},D,JSON.parse(localStorage.getItem(K)||'{}'));S.cfg=Object.assign({},D.cfg,S.cfg);
+const save=()=>localStorage.setItem(K,JSON.stringify(S)),$$=n=>(+n||0).toFixed(2);
+let tab='sales',cart=[],cat='All',disc={t:'amt',v:0},sel=new Set();
+const tabs=[['sales','Sales'],['rec','Receipts'],['items','Items'],['inv','Inventory'],['rep','Reports'],['set','Settings']];
+function nav(){$('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
+function go(t){tab=t;sel.clear();nav();$('#ttl').textContent=tabs.find(x=>x[0]==t)[1];({sales,rec,items,inv,rep,set})[t]()}
+function modal(h){$('#sheet').innerHTML=h;$('#modal').classList.add('on')}
+function close(){$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id=='modal')close()};
+const cats=()=>['All',...new Set(S.items.map(i=>i.c).filter(Boolean))];
+const tot=()=>{const sub=cart.reduce((a,l)=>a+l.p*l.q,0),d=Math.min(sub,disc.t=='pct'?sub*disc.v/100:+disc.v||0),tx=(sub-d)*S.cfg.tax/100;return{sub,d,tx,t:sub-d+tx}};
+// SALES
+function sales(){const T=tot(),list=S.items.filter(i=>cat=='All'||i.c==cat);
+$('#v').innerHTML=`<div class="chips">${cats().map(c=>`<button class="s ${c==cat?'on':''}" onclick="cat='${c}';sales()">${c}</button>`).join('')}</div>
+<div class="grid">${list.map(i=>`<div class="tile" onclick="add(${i.id})">${i.n}<b>${$$(i.p)}</b><span class="m">${i.s} left</span></div>`).join('')}</div>
+<div class="bar">${cart.map((l,x)=>`<div class="row"><span>${l.n} x${l.q}</span><span>${$$(l.p*l.q)} <button class="s" onclick="qty(${x},1)">+</button><button class="s" onclick="qty(${x},-1)">-</button></span></div>`).join('')||'<span class="m">Tap items to add</span>'}
+${cart.length?`<div class="row m"><span>Discount</span><span style="display:flex;gap:4px"><select style="width:70px" onchange="disc.t=this.value;sales()"><option value="amt" ${disc.t=='amt'?'selected':''}>₱</option><option value="pct" ${disc.t=='pct'?'selected':''}>%</option></select><input style="width:80px" type="number" value="${disc.v}" onchange="disc.v=this.value;sales()"></span></div>
+${S.cfg.tax?`<div class="row m"><span>Tax ${S.cfg.tax}%</span><span>${$$(T.tx)}</span></div>`:''}
+<button class="p" style="width:100%;margin-top:6px" onclick="pay()">Charge ${$$(T.t)}</button>`:''}</div>`}
+function add(id){const i=S.items.find(x=>x.id==id),l=cart.find(x=>x.id==id);l?l.q++:cart.push({id,n:i.n,p:i.p,q:1,cost:i.cost||0});sales()}
+function qty(x,d){cart[x].q+=d;if(cart[x].q<1)cart.splice(x,1);sales()}
+function pay(){const T=tot();modal(`<h3>Charge ${$$(T.t)}</h3><select id="pm"><option>Cash</option><option>Card</option><option>Other</option></select><input id="rc" type="number" placeholder="Cash received" value="${T.t.toFixed(2)}"><button class="p" style="width:100%;margin-top:8px" onclick="done()">Pay</button>`)}
+async function done(){const T=tot(),rc=+$('#rc').value||0,pm=$('#pm').value;if(pm=='Cash'&&rc<T.t-.001)return alert('Cash is less than total');
+const r={no:S.cfg.no++,ts:Date.now(),lines:cart,sub:T.sub,disc:T.d,tax:T.tx,total:T.t,pm,paid:pm=='Cash'?rc:T.t,change:pm=='Cash'?rc-T.t:0};
+r.lines.forEach(l=>{const i=S.items.find(x=>x.id==l.id);if(i)i.s=Math.max(0,i.s-l.q)});
+S.sales.unshift(r);save();cart=[];disc={t:'amt',v:0};close();
+if(S.cfg.auto)await printR(r);
+modal(`<h3>Paid ✔</h3><p>Change: <b>${$$(r.change)}</b></p><button class="p" style="width:100%" onclick="close();sales()">New sale</button>`);sales()}
+// RECEIPT / PRINT
+function lines(r){const c=S.cfg,w=32,pad=(a,b)=>a+' '.repeat(Math.max(1,w-a.length-b.length))+b,L=[];
+L.push({t:c.store,a:'center',b:true});if(c.addr)L.push({t:c.addr,a:'center'});
+L.push({t:'-'.repeat(w)},{t:'Receipt #'+r.no},{t:new Date(r.ts).toLocaleString()},{t:'-'.repeat(w)});
+r.lines.forEach(l=>{L.push({t:l.n});L.push({t:pad(`  ${l.q} x ${$$(l.p)}`,$$(l.p*l.q))})});
+L.push({t:'-'.repeat(w)},{t:pad('Subtotal',$$(r.sub))});
+if(r.disc)L.push({t:pad('Discount','-'+$$(r.disc))});if(r.tax)L.push({t:pad('Tax',$$(r.tax))});
+L.push({t:pad('TOTAL',$$(r.total)),b:true},{t:pad(r.pm,$$(r.paid))});if(r.change)L.push({t:pad('Change',$$(r.change))});
+L.push({t:'-'.repeat(w)},{t:c.footer,a:'center'});return L}
+async function printR(r){const L=lines(r);
+try{if(window.Printer&&S.cfg.printer){await Printer.connect(S.cfg.printer);await Printer.print(L);return true}}catch(e){toast('Print failed: '+(e.message||e))}
+if(!S.cfg.printer)toast('No printer set - open Settings');
+return false}
+function toast(m){$('#stat').textContent=m;setTimeout(()=>$('#stat').textContent='',4000)}
+function browserPrint(r){$('#pr').textContent=lines(r).map(l=>l.t).join('\n');window.print()}
+// RECEIPTS
+function rec(){$('#v').innerHTML=S.sales.map(r=>`<div class="card"><div class="row"><b>#${r.no} · ${$$(r.total)}</b><span class="m">${r.pm}</span></div><div class="m">${new Date(r.ts).toLocaleString()}</div>
+<div class="row" style="margin-top:6px"><button class="s" onclick="rp(${r.no})">🖨 Reprint</button><button class="d" onclick="refund(${r.no})">Refund</button></div></div>`).join('')||'<p class="m">No receipts yet</p>'}
+const rp=n=>printR(S.sales.find(r=>r.no==n));
+function refund(n){if(!confirm('Refund receipt #'+n+'? Stock will be restored.'))return;const r=S.sales.find(x=>x.no==n);
+r.lines.forEach(l=>{const i=S.items.find(x=>x.id==l.id);if(i)i.s+=l.q});S.sales=S.sales.filter(x=>x.no!=n);save();rec()}
+// ITEMS
+function items(){$('#v').innerHTML=`<button class="p" onclick="editI()">+ Add item</button><div style="height:8px"></div>`+S.items.map(i=>`<div class="card row" onclick="editI(${i.id})"><span>${i.n}<br><span class="m">${i.c||'—'}</span></span><b>${$$(i.p)}</b></div>`).join('')}
+function editI(id){const i=S.items.find(x=>x.id==id)||{n:'',p:'',cost:'',c:'',s:0};
+modal(`<h3>${id?'Edit':'New'} item</h3><input id="n" placeholder="Name" value="${i.n}"><input id="p" type="number" placeholder="Price" value="${i.p}"><input id="co" type="number" placeholder="Cost" value="${i.cost||''}"><input id="c" placeholder="Category" value="${i.c||''}"><input id="s" type="number" placeholder="Stock" value="${i.s}">
+<button class="p" style="width:100%;margin-top:6px" onclick="saveI(${id||0})">Save</button>${id?`<button class="d" style="width:100%;margin-top:6px" onclick="delI(${id})">Delete</button>`:''}`)}
+function saveI(id){const o={n:$('#n').value.trim(),p:+$('#p').value||0,cost:+$('#co').value||0,c:$('#c').value.trim(),s:+$('#s').value||0};if(!o.n)return;
+id?Object.assign(S.items.find(x=>x.id==id),o):S.items.push({id:Date.now(),...o});save();close();items()}
+function delI(id){S.items=S.items.filter(x=>x.id!=id);save();close();items()}
+// INVENTORY
+function inv(){$('#v').innerHTML=S.items.map(i=>`<div class="card row"><span>${i.n}</span><span class="${i.s<=5?'low':''}"><input style="width:80px" type="number" value="${i.s}" onchange="S.items.find(x=>x.id==${i.id}).s=+this.value;save()"></span></div>`).join('')+'<p class="m">Low stock (≤5) shown in red after reload.</p>'}
+// REPORTS
+function rep(){const days={},top={};let g=0,c=0;S.sales.forEach(r=>{const d=new Date(r.ts).toLocaleDateString();days[d]=(days[d]||0)+r.total;g+=r.total;r.lines.forEach(l=>{c+=l.cost*l.q;top[l.n]=(top[l.n]||0)+l.q*l.p})});
+$('#v').innerHTML=`<div class="card"><div class="row"><span>Gross sales</span><b>${$$(g)}</b></div><div class="row"><span>Gross profit</span><b>${$$(g-c)}</b></div><div class="row"><span>Receipts</span><b>${S.sales.length}</b></div></div>
+<h4>By day</h4>${Object.entries(days).map(([d,v])=>`<div class="card row"><span>${d}</span><b>${$$(v)}</b></div>`).join('')}
+<h4>Top items</h4>${Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([n,v])=>`<div class="card row"><span>${n}</span><b>${$$(v)}</b></div>`).join('')}`}
+// SETTINGS
+function set(){const c=S.cfg;$('#v').innerHTML=`<div class="card"><b>Store</b><input id="st" placeholder="Store name" value="${c.store}"><input id="ad" placeholder="Address" value="${c.addr}"><input id="ft" placeholder="Receipt footer" value="${c.footer}"><input id="tx" type="number" placeholder="Tax %" value="${c.tax}">
+<label class="row"><span>Auto-print after payment</span><input style="width:24px" type="checkbox" id="au" ${c.auto?'checked':''}></label><button class="p" onclick="saveC()">Save</button></div>
+<div class="card"><b>Bluetooth printer</b><div class="m">Selected: ${c.printerName||'none'}</div><button class="s" onclick="scan()">Scan printers</button><div id="pl"></div><button class="s" onclick="testP()">Test print</button></div>`}
+function saveC(){Object.assign(S.cfg,{store:$('#st').value,addr:$('#ad').value,footer:$('#ft').value,tax:+$('#tx').value||0,auto:$('#au').checked});save();toast('Saved')}
+async function scan(){if(!window.Printer)return alert('Printer works in the installed APK only');try{await Printer.scan()}catch(e){alert(e.message||e)}}
+window.addEventListener('printers',e=>{const p=$('#pl');if(p)p.innerHTML=e.detail.map(d=>`<div class="card" onclick="pick('${d.address}','${(d.name||d.address).replace(/'/g,'')}')">${d.name||'Unknown'}<br><span class="m">${d.address}</span></div>`).join('')});
+function pick(a,n){S.cfg.printer=a;S.cfg.printerName=n;save();toast('Printer set: '+n);set()}
+function testP(){printR({no:0,ts:Date.now(),lines:[{n:'Test item',q:1,p:1}],sub:1,disc:0,tax:0,total:1,pm:'Cash',paid:1,change:0})}
+go('sales');
+</script></body></html>

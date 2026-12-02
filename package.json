@@ -8,10 +8,7 @@
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/core": "^6.1.2",
-    "capacitor-thermal-printer": "latest",
-    "@capacitor/app": "^6.0.1",
-    "@capacitor/filesystem": "^6.0.1",
-    "@capacitor/share": "^6.0.2"
+    "capacitor-thermal-printer": "latest"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2",

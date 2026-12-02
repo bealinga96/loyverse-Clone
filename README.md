@@ -1,6 +1,4 @@
-# Loy POS
-Pages: Dashboard, Sales (POS), Receipts, Inventory, Stocks, Categories, Accounts, Reports, Cloud Sync, Printer.
-Extras: Excel/CSV product import, PDF export, barcodes, Firebase cloud sync, auto-deduct ingredient stock.
-1. Create a GitHub repo, upload everything (keep the folder structure), push to `main`.
-2. **Actions -> Build APK** -> download **Loy-POS-apk** from Artifacts.
-3. Pair your Bluetooth thermal printer in Android settings, then in the app: Printer -> Scan printers -> tap yours. Leave "Print automatically" on.
+# Loy POS (Loyverse-style POS)
+1. Create a GitHub repo, upload all these files (keep the folder structure), push to `main`.
+2. Open **Actions → Build APK**; when it finishes, download **Loy-POS-apk** from Artifacts.
+3. Install the APK, pair your Bluetooth thermal printer (58/80mm ESC/POS) in Android settings, then in the app: Settings → Scan → tap your printer. Keep "Auto-print" on.
