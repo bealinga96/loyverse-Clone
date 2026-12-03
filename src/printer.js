@@ -2,7 +2,7 @@ import { CapacitorThermalPrinter as P } from 'capacitor-thermal-printer';
 P.addListener('discoverDevices', (r) => {
   window.dispatchEvent(new CustomEvent('printers', { detail: r.devices || [] }));
 });
-window.Printer = {
+window.BT = {
   scan: () => P.startScan(),
   connect: (address) => P.connect({ address }),
   // lines: [{t:'text', a:'left|center|right', b:true}]

@@ -2,5 +2,8 @@
   "appId": "com.example.loyclone",
   "appName": "Loy POS",
   "webDir": "www",
-  "android": { "allowMixedContent": true }
+  "android": {
+    "allowMixedContent": false
+  },
+  "backgroundColor": "#FCFBF3"
 }
