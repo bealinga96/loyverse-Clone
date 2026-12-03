@@ -21,7 +21,7 @@ jobs:
           java-version: 17
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Bundle the Bluetooth printer bridge
         run: npm run build
